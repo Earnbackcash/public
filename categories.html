@@ -398,6 +398,32 @@
       border-color: #16a34a !important;
       font-weight: 700 !important;
     }
+    .cat-index-stack {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 20px !important;
+    }
+    html:not([data-theme="dark"]) .cat-index-card {
+      background: #F9F8F6 !important;
+      border: 1.5px solid #020930 !important;
+      border-radius: 16px !important;
+      padding: 22px 24px !important;
+      box-shadow: 0 8px 24px rgba(2, 9, 48, 0.05) !important;
+    }
+    html[data-theme="dark"] .cat-index-card {
+      background: #14171D !important;
+      border: 1px solid #2A3140 !important;
+      border-radius: 16px !important;
+      padding: 22px 24px !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+    @media (max-width: 640px) {
+      .cat-index-card {
+        padding: 18px 16px !important;
+      }
+    }
+
+
 
   </style>
 

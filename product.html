@@ -22,6 +22,29 @@
   <meta name="twitter:description" content="Compare verified UK retailer prices, delivery options, and specs side-by-side." />
   <meta name="twitter:image" content="https://earnbackcash.com" />
 
+  <style>
+    #pdpZoomModal.open {
+      position: fixed !important;
+      inset: 0 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      z-index: 99999 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      background: rgba(2, 6, 23, 0.85) !important;
+      padding: 16px !important;
+      box-sizing: border-box !important;
+      overscroll-behavior: contain !important;
+    }
+    #pdpZoomModal > div {
+      position: relative !important;
+      width: 100% !important;
+      max-width: 520px !important;
+      max-height: 90dvh !important;
+      overflow-y: auto !important;
+    }
+  </style>
 
 
   <script>
@@ -497,20 +520,30 @@
         if (topFab) topFab.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
         var zoomModal = document.getElementById('pdpZoomModal'), zoomViewport = document.getElementById('pdpZoomViewport'), stageTrigger = document.getElementById('pdpStageTrigger'), zoomTitle = document.getElementById('pdpZoomTitle');
+        function openZoomModal() {
+          zoomModal.classList.add('open');
+          document.documentElement.style.overflow = 'hidden';
+          document.body.style.overflow = 'hidden';
+        }
+        function closeZoomModal() {
+          zoomModal.classList.remove('open');
+          document.documentElement.style.overflow = '';
+          document.body.style.overflow = '';
+        }
         if (zoomTitle) zoomTitle.textContent = item.title;
         if (stageTrigger && zoomModal && zoomViewport) {
           stageTrigger.addEventListener('click', function () {
             var img = document.getElementById('pdpMainImg');
             zoomViewport.innerHTML = (img && img.style.display !== 'none') ? '<img id="pdpZoomedImg" src="' + esc(img.src) + '" alt="">' : '<div class="ebc-noimg-wrap"><div class="ebc-noimg-badge" style="width:76px;height:76px;">' + getDeptSvg(cat, 42) + '</div><span class="ebc-noimg-sub">' + esc(stageSubText) + '</span></div>';
             document.getElementById('pdpZoomFooter').innerHTML = '<div><div style="font-size:0.76rem;color:var(--text-secondary);font-weight:700;">GUIDE PRICE</div><strong style="font-size:1.1rem;color:#4ea885;">£' + best.price.toFixed(2) + '* at ' + esc(best.store) + '</strong></div><a href="' + esc(best.url || '#') + '" target="_blank" rel="nofollow sponsored noopener" class="primary-btn" style="white-space:nowrap;flex-shrink:0;">Check Price ↗</a>';
-            zoomModal.classList.add('open');
+            openZoomModal();
           });
         }
         zoomViewport.addEventListener('mousemove', function (e) { var z = document.getElementById('pdpZoomedImg'); if (!z) return; var r = zoomViewport.getBoundingClientRect(); z.style.transformOrigin = (((e.clientX - r.left) / r.width) * 100) + '% ' + (((e.clientY - r.top) / r.height) * 100) + '%'; z.style.transform = 'scale(1.95)'; });
         zoomViewport.addEventListener('mouseleave', function () { var z = document.getElementById('pdpZoomedImg'); if (z) z.style.transform = 'scale(1)'; });
-        document.getElementById('pdpZoomClose').addEventListener('click', function () { zoomModal.classList.remove('open'); });
-        zoomModal.addEventListener('click', function (e) { if (e.target === zoomModal) zoomModal.classList.remove('open'); });
-
+        document.getElementById('pdpZoomClose').addEventListener('click', closeZoomModal);
+        zoomModal.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+        
         var thumbsEl = document.getElementById('pdpThumbs');
         if (thumbsEl) thumbsEl.addEventListener('click', function (e) {
           var b = e.target.closest('.pdp-thumb');

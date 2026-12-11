@@ -555,3 +555,27 @@ html:has(.pdp-saved-popover:not(.hidden)), body:has(.pdp-saved-popover:not(.hidd
 html:not([data-theme="dark"]) .pdp-bento { border: 1.6px solid #020930 !important; }
 html[data-theme="dark"] .ebc-sig-heart-btn { background: #1C2029 !important; opacity: 1 !important; }
 html[data-theme="dark"] .ebc-sig-heart-btn.saved { background: #2B181E !important; border-color: #f87171 !important; opacity: 1 !important; }
+
+html:not([data-theme="dark"]) .guide-hero,
+html:not([data-theme="dark"]) .guide-article,
+html:not([data-theme="dark"]) .faq-item,
+html:not([data-theme="dark"]) .legal-card,
+html:not([data-theme="dark"]) .about-card {
+  border: 1.5px solid #020930 !important;
+}
+html, body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+html, body {
+  overscroll-behavior-y: none;
+  background-color: #F5F4F0;
+}
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0B0D11;
+}
+html:not([data-theme="dark"]) .doc-card {
+  border: 1.5px solid #020930 !important;
+}
